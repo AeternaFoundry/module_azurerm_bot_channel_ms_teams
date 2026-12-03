@@ -46,6 +46,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bot_channel_ms_teams : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bot_channel_ms_teams : (
         length(v.bot_name) > 0
       )
     ])
@@ -59,6 +67,6 @@ EOT
     ])
     error_message = "must be one of: CommercialDeployment, GCCModerateDeployment"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
