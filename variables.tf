@@ -9,6 +9,11 @@ Optional:
     - calling_enabled
     - calling_web_hook
     - deployment_environment
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     calling_enabled        = optional(bool)
     calling_web_hook       = optional(string)
     deployment_environment = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
