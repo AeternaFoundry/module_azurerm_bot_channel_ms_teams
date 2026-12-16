@@ -65,6 +65,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bot_channel_ms_teams : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bot_channel_ms_teams : (
         length(v.bot_name) > 0
       )
     ])
@@ -76,8 +84,8 @@ EOT
         v.deployment_environment == null || (contains(["CommercialDeployment", "GCCModerateDeployment"], v.deployment_environment))
       )
     ])
-    error_message = "must be one of: CommercialDeployment, GCCModerateDeployment"
+    error_message = "must be one of: \"CommercialDeployment\", \"GCCModerateDeployment\""
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
